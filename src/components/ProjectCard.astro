@@ -1,0 +1,136 @@
+---
+export interface Props {
+  name: string;
+  tagline: string;
+  description: string;
+  tags: string[];
+  /** { label, href } pairs. */
+  links?: { label: string; href: string }[];
+  status?: string;
+  featured?: boolean;
+}
+
+const {
+  name,
+  tagline,
+  description,
+  tags,
+  links = [],
+  status,
+  featured = false,
+} = Astro.props;
+---
+
+<article class={`project card${featured ? " project--featured" : ""}`}>
+  <header class="project__head">
+    <h3 class="project__name">{name}</h3>
+    {status && <span class="project__status">{status}</span>}
+  </header>
+  <p class="project__tagline">{tagline}</p>
+  <p class="project__desc">{description}</p>
+
+  <ul class="project__tags" aria-label="Tech stack">
+    {tags.map((t) => <li class="tag">{t}</li>)}
+  </ul>
+
+  {
+    links.length > 0 && (
+      <div class="project__links">
+        {links.map((l) => (
+          <a
+            class="project__link"
+            href={l.href}
+            target={l.href.startsWith("http") ? "_blank" : undefined}
+            rel={l.href.startsWith("http") ? "noopener" : undefined}
+          >
+            {l.label}
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .project {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .project--featured {
+    border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+    background:
+      radial-gradient(
+        600px 220px at 100% 0%,
+        rgba(94, 234, 212, 0.1),
+        transparent 70%
+      ),
+      linear-gradient(180deg, var(--surface), var(--bg-soft));
+  }
+  .project__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .project__name {
+    margin: 0;
+    font-size: 1.28rem;
+  }
+  .project--featured .project__name {
+    font-size: 1.55rem;
+  }
+  .project__status {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    border-radius: 999px;
+    padding: 0.15rem 0.55rem;
+    white-space: nowrap;
+  }
+  .project__tagline {
+    color: var(--text);
+    font-weight: 600;
+    margin: 0.55rem 0 0.4rem;
+  }
+  .project__desc {
+    color: var(--text-dim);
+    font-size: 0.98rem;
+    margin: 0 0 1rem;
+  }
+  .project__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0;
+    margin: 0 0 1.1rem;
+    list-style: none;
+  }
+  .project__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+    margin-top: auto;
+    padding-top: 0.4rem;
+  }
+  .project__link {
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .project__link span {
+    transition: transform 0.16s ease;
+  }
+  .project__link:hover {
+    text-decoration: none;
+  }
+  .project__link:hover span {
+    transform: translateX(3px);
+  }
+</style>

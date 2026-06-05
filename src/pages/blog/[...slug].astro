@@ -1,0 +1,174 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+type Props = { post: CollectionEntry<"blog"> };
+const { post } = Astro.props;
+const { Content } = await post.render();
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+---
+
+<Base
+  title={`${post.data.title} — Saravanakumar`}
+  description={post.data.description}
+  article={true}
+>
+  <Header />
+  <main id="main">
+    <article class="section section--first">
+      <div class="container post">
+        <a class="post__back" href={`${base}/blog`}>← All posts</a>
+
+        <header class="post__header">
+          <div class="post__meta">
+            <time datetime={post.data.pubDate.toISOString()}>
+              {fmt(post.data.pubDate)}
+            </time>
+            {
+              post.data.updatedDate && (
+                <span>· updated {fmt(post.data.updatedDate)}</span>
+              )
+            }
+          </div>
+          <h1>{post.data.title}</h1>
+          <p class="lead">{post.data.description}</p>
+          {
+            post.data.tags.length > 0 && (
+              <ul class="post__tags">
+                {post.data.tags.map((t) => (
+                  <li class="tag">{t}</li>
+                ))}
+              </ul>
+            )
+          }
+        </header>
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <footer class="post__footer">
+          <p>
+            Thanks for reading. ArcLens is on
+            <a
+              href="https://github.com/kumarsaravana001/ArcLens"
+              target="_blank"
+              rel="noopener">GitHub</a
+            > — and I'm reachable at
+            <a href="mailto:saravanakm46@gmail.com">saravanakm46@gmail.com</a>.
+          </p>
+          <a class="btn" href={`${base}/blog`}>← Back to all posts</a>
+        </footer>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .section--first {
+    border-top: none;
+  }
+  .post {
+    max-width: 720px;
+  }
+  .post__back {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+  .post__header {
+    margin: 1.4rem 0 2rem;
+  }
+  .post__meta {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--text-faint);
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+  .post__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+  }
+
+  .prose {
+    font-size: 1.08rem;
+    color: var(--text-dim);
+  }
+  .prose :global(h2) {
+    color: var(--text);
+    margin-top: 2.2rem;
+    font-size: 1.55rem;
+  }
+  .prose :global(h3) {
+    color: var(--text);
+    margin-top: 1.8rem;
+  }
+  .prose :global(p) {
+    margin: 0 0 1.15rem;
+  }
+  .prose :global(strong) {
+    color: var(--text);
+  }
+  .prose :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .prose :global(code) {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--surface-2);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 0.1rem 0.4rem;
+    color: var(--accent);
+  }
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.3rem;
+    margin: 0 0 1.15rem;
+  }
+  .prose :global(li) {
+    margin-bottom: 0.4rem;
+  }
+  .prose :global(blockquote) {
+    border-left: 3px solid var(--accent);
+    margin: 1.4rem 0;
+    padding: 0.2rem 0 0.2rem 1.1rem;
+    color: var(--text);
+  }
+
+  .post__footer {
+    margin-top: 3rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--border-soft);
+  }
+  .post__footer p {
+    color: var(--text-dim);
+    margin-bottom: 1.1rem;
+  }
+</style>

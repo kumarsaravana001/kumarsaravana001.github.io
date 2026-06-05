@@ -1,0 +1,112 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+---
+
+<Base
+  title="Blog — Saravanakumar"
+  description="Build-in-public notes on local-first software, privacy-minded tools, and shipping real products."
+>
+  <Header />
+  <main id="main">
+    <section class="section section--first">
+      <div class="container">
+        <p class="eyebrow">Writing</p>
+        <h1>Build-in-public notes</h1>
+        <p class="lead">
+          Notes on shipping local-first, privacy-minded software — the
+          decisions, the trade-offs, and what actually worked.
+        </p>
+
+        <ul class="post-list">
+          {
+            posts.map((post) => (
+              <li>
+                <a class="post-item card" href={`${base}/blog/${post.slug}`}>
+                  <div class="post-item__meta">
+                    <time datetime={post.data.pubDate.toISOString()}>
+                      {fmt(post.data.pubDate)}
+                    </time>
+                    {post.data.tags.length > 0 && (
+                      <span class="post-item__tags">
+                        {post.data.tags.slice(0, 3).map((t) => (
+                          <span class="tag">{t}</span>
+                        ))}
+                      </span>
+                    )}
+                  </div>
+                  <h2 class="post-item__title">{post.data.title}</h2>
+                  <p class="post-item__desc">{post.data.description}</p>
+                  <span class="post-item__more">Read post →</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .section--first {
+    border-top: none;
+  }
+  .post-list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .post-item {
+    display: block;
+    color: var(--text);
+  }
+  .post-item:hover {
+    text-decoration: none;
+  }
+  .post-item__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    color: var(--text-faint);
+    font-size: 0.85rem;
+    font-family: var(--mono);
+  }
+  .post-item__tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .post-item__title {
+    margin: 0.6rem 0 0.4rem;
+    font-size: 1.4rem;
+  }
+  .post-item__desc {
+    color: var(--text-dim);
+    margin: 0 0 0.7rem;
+  }
+  .post-item__more {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+</style>

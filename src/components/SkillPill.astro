@@ -1,0 +1,28 @@
+---
+export interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<li class="skill-pill">{label}</li>
+
+<style>
+  .skill-pill {
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 0.86rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.45rem 0.85rem;
+    transition:
+      border-color 0.16s ease,
+      color 0.16s ease;
+  }
+  .skill-pill:hover {
+    border-color: var(--accent-strong);
+    color: var(--accent);
+  }
+</style>

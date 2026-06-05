@@ -1,0 +1,418 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import SkillPill from "../components/SkillPill.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const email = "saravanakm46@gmail.com";
+const github = "https://github.com/kumarsaravana001";
+
+const featured = {
+  name: "ArcLens",
+  status: "Open source · MIT",
+  tagline: "A local-first browser productivity tracker for Arc.",
+  description:
+    "Tracks per-tab ACTIVE-vs-total time — the metric almost no competitor surfaces — plus idle/active state, tab switches and search queries, with server-side productive/distracting categorization. 100% local: no account, no cloud, passive by design (never captures keystrokes, form input or page text). Arc MV3 extension + FastAPI/SQLite backend + React/Recharts dashboard + a macOS rumps menu bar.",
+  tags: [
+    "Chrome MV3",
+    "FastAPI",
+    "SQLite",
+    "React",
+    "Recharts",
+    "Python rumps",
+    "Local-first",
+  ],
+  links: [
+    { label: "View on GitHub", href: "https://github.com/kumarsaravana001/ArcLens" },
+    { label: "Read the build post", href: `${base}/blog/building-arclens` },
+  ],
+};
+
+const projects = [
+  {
+    name: "Seenzone",
+    status: "Private",
+    tagline: "An environmental-crisis dashboard, end to end.",
+    description:
+      "A full public site, an admin console, and an automation pipeline that keeps the data current. Built as a real product, not a demo.",
+    tags: ["FastAPI", "React", "PostgreSQL", "Automation"],
+  },
+  {
+    name: "Groundswell",
+    status: "Private",
+    tagline: "A community + ground-truth-news platform.",
+    description:
+      "A place for verified, on-the-ground reporting and community discussion — typed end to end on a modern Next.js stack.",
+    tags: ["Next.js", "TypeScript", "React"],
+  },
+  {
+    name: "PetroFlow",
+    status: "Private",
+    tagline: "Fuel-station management, operationalized.",
+    description:
+      "An operations platform for running fuel stations — inventory, sales and day-to-day workflows in one typed app.",
+    tags: ["Next.js", "TypeScript", "React"],
+  },
+  {
+    name: "EchoList",
+    status: "Open source",
+    tagline: "A voice-first task app for iOS.",
+    description:
+      "Capture tasks by speaking — native Swift/iOS, built for the moments when typing is the wrong interface. Public on GitHub.",
+    tags: ["Swift", "iOS", "Voice"],
+    links: [
+      { label: "View on GitHub", href: `${github}/EchoList` },
+    ],
+  },
+];
+
+const skillGroups = [
+  {
+    title: "Backend",
+    items: ["Python", "FastAPI", "SQLite", "PostgreSQL", "REST APIs"],
+  },
+  {
+    title: "Frontend",
+    items: ["TypeScript", "React", "Next.js", "Vite", "Astro", "Recharts"],
+  },
+  {
+    title: "Platform & mobile",
+    items: ["Chrome MV3 extensions", "Swift / iOS", "Flutter / Dart", "macOS (rumps)"],
+  },
+  {
+    title: "Craft",
+    items: ["Local-first design", "Privacy by default", "Git / GitHub", "Build-in-public"],
+  },
+];
+---
+
+<Base>
+  <Header />
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <p class="eyebrow">Indie builder · India · Available for hire</p>
+        <h1 class="hero__title">
+          Hi, I'm Saravanakumar. I build local-first,
+          <span class="accent">privacy-minded tools</span> — full-stack &amp;
+          mobile.
+        </h1>
+        <p class="lead hero__bio">
+          I ship real products: a local-first browser tracker for Arc, an
+          environmental-crisis dashboard, a community news platform, an
+          operations app for fuel stations, and a voice-first iOS task app.
+          Concrete over buzzwords — I care about software that's fast, honest
+          about your data, and actually used.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href={github} target="_blank" rel="noopener">
+            GitHub
+          </a>
+          <a class="btn" href={`mailto:${email}`}>Email me</a>
+          <a class="btn" href={`${base}/blog`}>Read the blog</a>
+          <a
+            class="btn btn--ghost"
+            href={`${base}/resume`}
+            aria-disabled="true"
+            title="Résumé — coming soon"
+          >
+            Résumé (soon)
+          </a>
+        </div>
+        <ul class="hero__facts">
+          <li><strong>5+</strong> shipped products</li>
+          <li><strong>Local-first</strong> by default</li>
+          <li><strong>GitHub since</strong> 2018</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <p class="eyebrow">Featured work</p>
+        <h2>Projects I've shipped</h2>
+        <p class="lead">
+          ArcLens is the one I'm building in public right now. The rest are
+          proof-of-work across web, data and mobile.
+        </p>
+
+        <div class="featured-wrap">
+          <ProjectCard
+            featured={true}
+            name={featured.name}
+            status={featured.status}
+            tagline={featured.tagline}
+            description={featured.description}
+            tags={featured.tags}
+            links={featured.links}
+          />
+          <aside class="featured-pitch card">
+            <p class="eyebrow">Why ArcLens is different</p>
+            <ul class="pitch-list">
+              <li>
+                <strong>Local-first.</strong> No account, no cloud — the backend binds
+                to <code>127.0.0.1</code> and your data is one SQLite file.
+              </li>
+              <li>
+                <strong>Active vs. total time.</strong> It shows how much of your
+                tab time you were actually engaged — a metric almost no competitor
+                surfaces.
+              </li>
+              <li>
+                <strong>Arc-native.</strong> Built for Arc on macOS, where no
+                first-party analytics will ever ship.
+              </li>
+              <li>
+                <strong>Passive &amp; metadata-only.</strong> No screenshots, no
+                keylogging — it records that you interacted, never what you typed.
+              </li>
+            </ul>
+            <p class="pitch-context">
+              From a live scan of 47 trackers: RescueTime is cloud and freemium,
+              ActivityWatch needs a separate desktop daemon, Webtime Tracker has no
+              categorization, and Rize is $15/mo and cloud. Privacy is the wedge.
+            </p>
+          </aside>
+        </div>
+
+        <div class="projects-grid">
+          {
+            projects.map((p) => (
+              <ProjectCard
+                name={p.name}
+                status={p.status}
+                tagline={p.tagline}
+                description={p.description}
+                tags={p.tags}
+                links={p.links ?? []}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <p class="eyebrow">Toolbox</p>
+        <h2>Skills &amp; stack</h2>
+        <p class="lead">
+          The tools I reach for, grouped by where they live. I'm comfortable
+          owning a feature from database to UI to the install on someone's
+          machine.
+        </p>
+        <div class="skills-grid">
+          {
+            skillGroups.map((group) => (
+              <div class="skill-group card">
+                <h3 class="skill-group__title">{group.title}</h3>
+                <ul class="skill-pills">
+                  {group.items.map((s) => (
+                    <SkillPill label={s} />
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container about">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2>I'm a maker who ships.</h2>
+        </div>
+        <div class="about__body">
+          <p>
+            I'm a full-stack and mobile developer based in India. I like
+            building end-to-end: deciding what a product should refuse to do,
+            modelling the data, writing the API, designing the UI, and getting
+            it running on a real machine. Most of my projects start from a
+            personal itch and grow into something I'd actually hand to someone.
+          </p>
+          <p>
+            Two convictions run through my work. <strong>Local-first</strong>:
+            software should keep your data on your device unless there's a real
+            reason not to. And <strong>privacy by default</strong>: the best way
+            to never leak data is to never collect it. ArcLens is the clearest
+            expression of both — passive, on-device, and structurally incapable
+            of phoning home.
+          </p>
+          <p>
+            I build in public. I'm currently open to roles and collaborations —
+            if any of this lines up with what you're building, I'd love to talk.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container contact card">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Let's build something honest.</h2>
+          <p class="lead">
+            The fastest way to reach me is email. I read everything and reply.
+          </p>
+        </div>
+        <div class="contact__links">
+          <a class="btn btn--primary" href={`mailto:${email}`}>{email}</a>
+          <a class="btn" href={github} target="_blank" rel="noopener">
+            github.com/kumarsaravana001
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(3.5rem, 9vw, 7rem) clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .hero__title {
+    max-width: 18ch;
+  }
+  .accent {
+    color: var(--accent);
+  }
+  .hero__bio {
+    margin-top: 1.2rem;
+    font-size: 1.18rem;
+    max-width: 66ch;
+  }
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.8rem;
+  }
+  .btn--ghost {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  .hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.8rem;
+    list-style: none;
+    padding: 0;
+    margin: 2.4rem 0 0;
+    color: var(--text-faint);
+    font-size: 0.95rem;
+  }
+  .hero__facts strong {
+    color: var(--text);
+    font-size: 1.05rem;
+  }
+
+  .featured-wrap {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+  .featured-pitch {
+    align-self: start;
+  }
+  .pitch-list {
+    margin: 0.4rem 0 1rem;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.6rem;
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+  .pitch-list strong {
+    color: var(--text);
+  }
+  .pitch-list code {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    color: var(--accent);
+  }
+  .pitch-context {
+    color: var(--text-faint);
+    font-size: 0.86rem;
+    margin: 0;
+    border-top: 1px solid var(--border-soft);
+    padding-top: 0.9rem;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    margin-top: 1.8rem;
+  }
+  .skill-group__title {
+    font-size: 1rem;
+    color: var(--text);
+    margin: 0 0 0.85rem;
+  }
+  .skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .about__body p {
+    color: var(--text-dim);
+  }
+  .about__body strong {
+    color: var(--text);
+  }
+
+  .contact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: clamp(1.6rem, 4vw, 2.6rem);
+  }
+  .contact .lead {
+    margin-bottom: 0;
+  }
+  .contact__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  @media (max-width: 860px) {
+    .featured-wrap,
+    .projects-grid,
+    .skills-grid,
+    .about {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

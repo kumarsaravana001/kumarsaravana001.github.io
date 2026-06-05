@@ -1,0 +1,75 @@
+---
+const year = new Date().getFullYear();
+const socials = [
+  { href: "https://github.com/kumarsaravana001", label: "GitHub" },
+  { href: "mailto:saravanakm46@gmail.com", label: "Email" },
+  { href: "https://github.com/kumarsaravana001/ArcLens", label: "ArcLens" },
+];
+---
+
+<footer class="site-footer">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__name">Saravanakumar</p>
+      <p class="footer__tag">
+        Local-first, privacy-minded tools — built in public from India.
+      </p>
+    </div>
+    <nav class="footer__links" aria-label="Social">
+      {
+        socials.map((s) => (
+          <a href={s.href} rel="me noopener" target="_blank">
+            {s.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+  <div class="container footer__legal">
+    <span>&copy; {year} Saravanakumar.</span>
+    <span>Built with Astro. No trackers, no cookies.</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border-soft);
+    padding-block: 2.6rem 2.2rem;
+    background: var(--bg-soft);
+  }
+  .footer__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .footer__name {
+    font-weight: 700;
+    margin: 0;
+  }
+  .footer__tag {
+    color: var(--text-faint);
+    margin: 0.2rem 0 0;
+    font-size: 0.92rem;
+    max-width: 42ch;
+  }
+  .footer__links {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .footer__links a {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+  .footer__legal {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.6rem;
+    color: var(--text-faint);
+    font-size: 0.82rem;
+  }
+</style>

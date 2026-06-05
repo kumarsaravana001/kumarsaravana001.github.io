@@ -1,0 +1,259 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+  /** Path-relative OG image, served from /public. */
+  image?: string;
+  /** Canonical-ish article flag for OG type. */
+  article?: boolean;
+}
+
+const {
+  title = "Saravanakumar — Indie builder of local-first, privacy-minded tools",
+  description = "I build local-first, privacy-minded tools — full-stack & mobile. Maker of ArcLens, a local-first browser productivity tracker for Arc.",
+  image = "/favicon.svg",
+  article = false,
+} = Astro.props;
+
+const site = Astro.site ?? new URL("https://kumarsaravana001.github.io");
+const canonicalURL = new URL(Astro.url.pathname, site);
+const ogImage = new URL(image, site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="author" content="Saravanakumar" />
+    <meta name="theme-color" content="#0b0f14" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:site_name" content="Saravanakumar" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <style is:global>
+      :root {
+        /* Color system — dark, one teal accent */
+        --bg: #0b0f14;
+        --bg-soft: #10161e;
+        --surface: #131b24;
+        --surface-2: #18222d;
+        --border: #243240;
+        --border-soft: #1c2733;
+        --text: #e7edf3;
+        --text-dim: #aab6c4;
+        --text-faint: #74838f;
+        --accent: #5eead4;
+        --accent-strong: #2dd4bf;
+        --accent-ink: #042f2a;
+        --danger: #f87171;
+        --radius: 14px;
+        --radius-sm: 9px;
+        --container: 1080px;
+        --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset,
+          0 18px 40px -24px rgba(0, 0, 0, 0.8);
+        --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+          "Liberation Mono", monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(
+            1200px 600px at 80% -10%,
+            rgba(94, 234, 212, 0.07),
+            transparent 60%
+          ),
+          var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        min-height: 100vh;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.5em;
+        font-weight: 700;
+      }
+      h1 {
+        font-size: clamp(2.1rem, 5.4vw, 3.4rem);
+      }
+      h2 {
+        font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+      }
+      p {
+        margin: 0 0 1rem;
+      }
+
+      ::selection {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      /* Layout primitives */
+      .container {
+        width: 100%;
+        max-width: var(--container);
+        margin-inline: auto;
+        padding-inline: 22px;
+      }
+
+      .section {
+        padding-block: clamp(3.5rem, 8vw, 6rem);
+        border-top: 1px solid var(--border-soft);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.7rem;
+      }
+
+      .lead {
+        color: var(--text-dim);
+        font-size: 1.12rem;
+        max-width: 62ch;
+      }
+
+      /* Cards */
+      .card {
+        background: linear-gradient(180deg, var(--surface), var(--bg-soft));
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 1.4rem 1.5rem;
+        transition:
+          border-color 0.18s ease,
+          transform 0.18s ease;
+      }
+      .card:hover {
+        border-color: #34485a;
+        transform: translateY(-2px);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        font-size: 0.96rem;
+        padding: 0.7rem 1.15rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+        cursor: pointer;
+        transition:
+          background 0.16s ease,
+          border-color 0.16s ease,
+          transform 0.16s ease;
+      }
+      .btn:hover {
+        text-decoration: none;
+        border-color: #3a4f63;
+        transform: translateY(-1px);
+      }
+      .btn--primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+      }
+      .btn--primary:hover {
+        background: var(--accent-strong);
+        border-color: var(--accent-strong);
+      }
+
+      /* Tag / pill */
+      .tag {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        color: var(--text-dim);
+        background: var(--surface-2);
+        border: 1px solid var(--border-soft);
+        border-radius: 999px;
+        padding: 0.18rem 0.6rem;
+        line-height: 1.4;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main" class="visually-hidden">Skip to content</a>
+    <slot />
+  </body>
+</html>
